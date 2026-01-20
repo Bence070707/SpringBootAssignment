@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Cars</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <header th:replace="fragments/header :: Header"></header>
+
+    <div th:if="${param.updated != null && param.updated[0] == 'success'}" class="toast toast-end z-50">
+        <div class="alert alert-success">
+            <span>Car updated successfully.</span>
+        </div>
+    </div>
+
+    <div th:if="${param.added != null && param.added[0] == 'success'}" class="toast toast-end z-50">
+        <div class="alert alert-success">
+            <span>Car added successfully.</span>
+        </div>
+    </div>
+
+    <div th:if="${param.deleted != null && param.deleted[0] == 'success'}" class="toast toast-end z-50">
+        <div class="alert alert-warning">
+            <span>Car deleted successfully.</span>
+        </div>
+    </div>
+
+    <div class="justify-self-center mt-6 mb-2" sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/addcar}"><button class="btn btn-primary">Add a Car</button></a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="table table-zebra">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>Edit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="car,iter : ${cars}">
+                    <td th:text="${car.id}">2</td>
+                    <td th:text="${car.brand}">Suzuki</td>
+                    <td th:text="${car.model}">Swift</td>
+                    <td th:text="${car.price}">14000</td>
+                    <td>
+                        <form method="get" th:action="@{/editcar}">
+                            <input type="hidden" name="carId" th:value="${car.id}">
+                            <button type="submit">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="size-6 cursor-pointer">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                                </svg>
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:replace="fragments/loading :: loading"></div>
+        <script>
+            const loading = document.getElementById("loading");
+            if (loading) {
+                setTimeout(() => {
+                    loading.style.display = "none";
+                }, 1000);
+            }
+            
+        setTimeout(() => {
+            document.querySelectorAll(".toast").forEach(t => t.remove());
+        }, 2500);
+    </script>
+</body>
+
+</html>

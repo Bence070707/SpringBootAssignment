@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full my-auto">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<div th:if="${param.registration != null && param.registration[0] == 'success'}" class="toast toast-end z-50">
+  <div class="alert alert-success">
+    <span>Registration successful.</span>
+  </div>
+  <div class="alert alert-success">
+    <span>Now you can login.</span>
+  </div>
+</div>
+
+<div th:if="${param.logout != null && param.logout[0] == 'success'}" class="toast toast-end z-50">
+  <div class="alert alert-info">
+    <span>You have logged out.</span>
+  </div>
+</div>
+
+<div th:if="${param.login != null && param.login[0] == 'failed'}" class="toast toast-top toast-center z-50">
+  <div class="alert alert-error">
+    <span>Username and password combination not found.</span>
+  </div>
+</div>
+
+<body>
+  <div class="hero bg-base-200 min-h-screen">
+    <div class="hero-content flex-col lg:flex-row-reverse w-3/4">
+      <div class="text-center lg:text-left">
+        <h1 class="text-5xl font-bold">Login now!</h1>
+        <p class="py-6">
+          Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
+          quasi. In deleniti eaque aut repudiandae et a id nisi.
+        </p>
+      </div>
+      <div class="card bg-base-200 w-full max-w-sm shrink-0 shadow-2xl">
+        <div class="card-body">
+          <form th:action="@{/authenticateduser}" method="post"
+            class="fieldset bg-base-200 rounded-box min-h-max min-w-max p-4">
+            <fieldset class="fieldset">
+              <label class="label text-blue-950">Username</label>
+              <input type="text" class="input validator" placeholder="Username" required name="username"
+                minlength="3" />
+              <p class="validator-hint hidden">Required and more than 3 characters</p>
+            </fieldset>
+
+            <label class="fieldset">
+              <span class="label text-blue-950">Password</span>
+              <input type="password" class="input validator" placeholder="Password" required name="password"
+                minlength="3" />
+              <span class="validator-hint hidden">Required and more than 3 characters</span>
+            </label>
+            <a class="link link-hover text-xs text-blue-950" th:href="@{/register}">Register</a>
+            <button class="btn btn-neutral mt-4" type="submit">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div th:replace="fragments/loading :: loading"></div>
+
+
+  <script>
+    const loading = document.getElementById("loading");
+    if (loading) {
+      setTimeout(() => {
+        loading.style.display = "none";
+      }, 1000);
+    }
+
+    setTimeout(() => {
+      document.querySelectorAll(".toast").forEach(t => t.remove());
+    }, 2500);
+  </script>
+</body>
+
+</html>

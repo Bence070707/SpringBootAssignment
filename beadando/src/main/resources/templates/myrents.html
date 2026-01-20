@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rents</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-900 min-h-screen">
+    <header th:replace="fragments/header :: Header"></header>
+
+    <div th:if="${param.rent != null && param.rent[0] == 'success'}" class="toast toast-end z-50">
+        <div class="alert alert-success">
+            <span>Car rented successfully.</span>
+        </div>
+    </div>
+
+    <div th:if="${param.rent != null && param.rent[0] == 'returned'}" class="toast toast-end z-50">
+        <div class="alert alert-info">
+            <span>Car returned successfully.</span>
+        </div>
+    </div>
+        <div class="justify-self-center text-4xl font-semibold text-white my-4 font-mono
+            mx-auto w-fit px-6 py-3
+            bg-slate-900/40 backdrop-blur-xl
+            border border-white/10 rounded-2xl shadow-lg">Currently renting</div>
+
+    <div class="mx-auto my-auto mb-8 opacity-85
+            bg-white/5 backdrop-blur-xl
+            border border-white/10 shadow-lg
+            rounded-t-2xl p-4 min-h-screen" th:if="${cars == null || !cars.isEmpty()}">
+        <div class="pt-4 px-4">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6  grid-rows-2 gap-4 mx-auto">
+                <div th:each="car : ${cars}"
+                    class="card bg-white/10 backdrop-blur-xl
+       border border-white/10
+       shadow-lg
+       w-96 max-h-120 max-w-60
+       transform transition hover:-translate-y-2">
+                    <figure>
+                        <div class="hover-3d">
+                            <figure class="max-w-100 rounded-3xl rounded-tl-lg rounded-tr-lg">
+                                <img th:src="@{'/images/' + ${car.model} + '.jpg'}"
+                                    onerror="this.onerror=null;this.src='/images/fallback.jpg';" />
+                            </figure>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </figure>
+                    <div class="card-body bg-transparent">
+                        <h2 class="card-title justify-self-center text-4xl font-semibold text-white my-4 font-mono" th:text="${car.brand}"></h2>
+                        <p class="text-white/80" th:text="${car.model}"></p>
+                        <span class="font-semibold text-white" th:text="${car.price} + ' Ft'">
+                        </span>
+                        <div class="card-actions justify-center">
+                            <form method="post" th:action="@{/return}">
+                                <input type="hidden" name="carId" th:value="${car.id}" />
+                                <button class="btn btn-error">Return</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${cars != null && cars.isEmpty()}" class="flex justify-center items-center h-96">
+            <p class="text-xl">You have no rented cars.</p>
+        </div>
+
+<div class="bg-transparent" th:replace="fragments/loading :: loading"></div>
+        <script>
+            const loading = document.getElementById("loading");
+            if (loading) {
+                setTimeout(() => {
+                    loading.style.display = "none";
+                }, 1000);
+            }
+
+            setTimeout(() => {
+                document.querySelectorAll(".toast").forEach(t => t.remove());
+            }, 2500);
+        </script>
+</body>
+
+</html>

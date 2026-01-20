@@ -1,0 +1,17 @@
+package com.beadando.beadando.dao;
+
+import java.util.List;
+
+import com.beadando.beadando.entity.Car;
+
+public interface CarDAO {
+    List<Car> getAllCars();
+    void rentACar(String username, int carId);
+    List<Car> findMyCars(String username);
+    void returnCar(String username, int carId);
+    List<Car> getAvailableCars();
+    Car findById(int id);
+    void updateCar(Car car);
+    void deleteCar(int id);
+    void addCar(Car car);
+}

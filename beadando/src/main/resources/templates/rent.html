@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+
+<body>
+    <header th:replace="fragments/header :: Header"></header>
+    <div class="m-4 p-2 flex gap-4">
+        <div class="flex flex-col gap-4 w-1/2">
+            <img th:attr="data-model=${car.model},data-image=${car.image}" class="rounded-lg"
+     th:src="@{'/images/' + ${car.model} + '.jpg'}"
+     onerror="
+       const model = this.dataset.model;
+       const img   = this.dataset.image;
+
+       if (!this.dataset.step) this.dataset.step = '1';
+
+       if (this.dataset.step === '1') {
+         this.dataset.step = '2';
+         this.src = '/images/' + model + '.png';
+         return;
+       }
+
+       if (this.dataset.step === '2' && img) {
+         this.dataset.step = '3';
+         this.src = '/uploads/' + img;
+         return;
+       }
+
+       this.onerror = null;
+       this.src = '/images/fallback.jpg';
+     " />
+            <div th:if="${car != null}" class="flex flex-col gap-6">
+                <p th:text="${car.brand}" class="text-3xl text-cyan-950 font-bold">Autó brnadje</p>
+                <p th:text="${car.model}" class="text-2xl text-cyan-950 font-semibold">Modell</p>
+                <p th:text="${car.price + ' Ft'}" class="text-xl text-cyan-950 font-medium">Ára</p>
+            </div>
+        </div>
+            <form method="post" th:action="@{/rent}" class="flex flex-col items-center justify-center gap-10 w-1/2">
+                <input type="hidden" name="carId" th:value="${car.id}">
+                <label class="floating-label">
+                    <span>Your Name</span>
+                    <input type="text" placeholder="Gégény Bence" class="input validator input-xl" minlength="5" maxlength="30"/>
+                    <p class="validator-hint">Must be between 5 and 30.</p>
+                </label>
+                <label class="floating-label">
+                    <span>Your Email</span>
+                    <input type="email" placeholder="mail@site.com" class="input validator input-xl" minlength="5" maxlength="30"/>
+                    <p class="validator-hint">Must be between 5 and 30.</p>
+                </label>
+                <label class="floating-label">
+                    <span>Your Phone</span>
+                    <input type="text" placeholder="+36706057078" class="input validator input-xl" pattern="^\+36(20|30|70)\d{7}$"minlength="3" maxlength="30"/>
+                    <p class="validator-hint">The format must match this ex.: +36706057078</p>
+                </label>
+                <button class="btn btn-outline btn-info" type="submit">Rent</button>
+            </form>
+    </div>
+
+
+    <div th:replace="fragments/loading :: loading"></div>
+        <script>
+            const loading = document.getElementById("loading");
+            if (loading) {
+                setTimeout(() => {
+                    loading.style.display = "none";
+                }, 1000);
+            }
+        </script>
+</body>
+
+</html>

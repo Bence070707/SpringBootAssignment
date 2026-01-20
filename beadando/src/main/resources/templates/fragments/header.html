@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+  <div th:fragment="Header" class="navbar sticky top-0 z-50
+            bg-slate-900/40 backdrop-blur-xl
+            border border-white/10
+            shadow-lg text-white">
+
+    <div class="flex-1">
+      <a th:href="@{/}" class="btn btn-ghost text-xl text-white">
+        Rent a Car
+      </a>
+    </div>
+
+    <div class="flex">
+      <ul class="menu menu-horizontal px-1">
+        <li><a th:href="@{/}" class="text-white">Home</a></li>
+
+        <li>
+          <details>
+            <summary class="text-white">Profile</summary>
+
+            <ul class="bg-slate-900/50 backdrop-blur-xl
+                     border border-white/10
+                     rounded-xl p-2 shadow-lg z-50 text-white">
+              <li><a th:href="@{/cars}">Rent a car</a></li>
+              <li><a th:href="@{/myrents}">My rents</a></li>
+              <li sec:authorize="hasRole('MANAGER')">
+                <a th:href="@{/managecars}">Manage cars</a>
+              </li>
+              <li>
+                <form method="post" th:action="@{/logout}">
+                  <button class="cursor-pointer" type="submit">Logout</button>
+                </form>
+              </li>
+            </ul>
+
+          </details>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+
+</html>
